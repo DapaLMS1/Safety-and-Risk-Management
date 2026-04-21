@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Safety & Risk Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #F2F2F2;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: #532A8C;
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        header p {
+            color: #666;
+            font-size: 1.1em;
+            margin: 0;
+        }
+        
+        /* Interactive Tabs */
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #C3ACE8;
+            padding-bottom: 10px;
+        }
+        .tab-button {
+            flex: 1;
+            min-width: 200px;
+            background-color: #F2F2F2;
+            color: #532A8C;
+            border: 1px solid #C3ACE8;
+            padding: 15px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1.05em;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tab-button:hover {
+            background-color: #e9e4f0;
+        }
+        .tab-button.active {
+            background-color: #532A8C;
+            color: #ffffff;
+            border-color: #532A8C;
+            box-shadow: 0 4px 6px rgba(83, 42, 140, 0.2);
+        }
+
+        /* Content Panels */
+        .panel-container {
+            position: relative;
+            min-height: 300px;
+        }
+        .tab-panel {
+            display: none;
+            background: #ffffff;
+            border-left: 5px solid #7ABF49;
+            padding: 20px 25px;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Typography inside panels */
+        h2 {
+            color: #532A8C;
+            margin-top: 0;
+            font-size: 1.5em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #7ABF49;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        /* Accordion Styles */
+        .accordion-item {
+            margin-bottom: 10px;
+            border: 1px solid #C3ACE8;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            background-color: #f9f9fa;
+            color: #532A8C;
+            padding: 15px 20px;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        .accordion-header:hover {
+            background-color: #e9e4f0;
+        }
+        .accordion-header.active {
+            background-color: #e9e4f0;
+            border-bottom: 1px solid #C3ACE8;
+        }
+        .accordion-icon {
+            font-size: 1.5em;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+        .accordion-header.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #ffffff;
+        }
+        .accordion-content .info-box, 
+        .accordion-content .alert-box {
+            margin: 15px;
+        }
+        .info-box {
+            background-color: #f9f9fa;
+            border-left: 4px solid #C3ACE8;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .info-box p {
+            margin: 0;
+        }
+        .alert-box {
+            background-color: #fdf2f0;
+            border-left: 4px solid #e74c3c;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .alert-box ul {
+            margin: 0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        li > strong {
+            color: #444;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .tab-button {
+                flex: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Staff Safety & Risk Management</h1>
+            <p>Essential protocols for dental assistants to ensure personal and patient safety.</p>
+        </header>
+
+        <div class="tabs-container">
+            <button class="tab-button active" data-target="tab1">1. Immunisation & Health</button>
+            <button class="tab-button" data-target="tab2">2. Identifying Clinical Risks</button>
+            <button class="tab-button" data-target="tab3">3. Occupational Exposure</button>
+        </div>
+
+        <div class="panel-container">
+            <!-- Tab 1: Immunisation and Staff Health -->
+            <div id="tab1" class="tab-panel active">
+                <h2>Immunisation and Staff Health</h2>
+                <h3>Process: Protecting the Healthcare Worker</h3>
+                <p>Dental staff are at an increased risk of exposure to vaccine-preventable diseases. Ensuring your own immunity is a core component of Standard Precautions.</p>
+                
+                <div class="accordion-item">
+                    <button class="accordion-header">Mandatory and Recommended Vaccines <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>In accordance with the Australian Immunisation Handbook, clinical staff must provide evidence of immunity or vaccination for:</p>
+                            <ul style="margin: 0;">
+                                <li><strong>Hepatitis B:</strong> Including post-vaccination serology to confirm a positive surface antibody (anti-HBs) titre.</li>
+                                <li><strong>Influenza:</strong> Annual vaccination is highly recommended (and may be mandated by state health directives during peak seasons).</li>
+                                <li><strong>Other:</strong> Pertussis (Whooping Cough), Measles, Mumps, Rubella (MMR), and Varicella (Chickenpox).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Blood-Borne Viruses (BBVs) <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>Clinical staff must be aware of their status regarding HIV, Hepatitis B, and Hepatitis C. If you perform Exposure Prone Procedures (EPPs), you must comply with the CDNA National Guidelines to ensure patient safety.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">The "Work-Exclusion" Rule <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>If you are suffering from a transmissible infection (e.g., gastroenteritis, skin infections on hands, or respiratory illness), you have an ethical and legal obligation to remain away from clinical duties until you are no longer infectious.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Identifying Clinical Risks -->
+            <div id="tab2" class="tab-panel">
+                <h2>Identifying Clinical Risks</h2>
+                <h3>Process: The Dental Assistant as an IPC Observer</h3>
+                <p>The Dental Assistant is often the first person to notice a breach in the "Chain of Infection." Identifying risks before they reach the patient is a key professional skill.</p>
+                
+                <div class="accordion-item">
+                    <button class="accordion-header">1. Environmental Scanning <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>Before a patient enters the room, ensure all high-touch surfaces are dry and barriers are intact. If a barrier is torn or a surface appears "wet" from a previous clean, it must be decontaminated again.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">2. Instrument Integrity <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>Always check the Batch Control Identification (BCI) and chemical indicators on a pouch before opening it. If the indicator hasn't reached the correct end-point color, the instruments must be treated as non-sterile.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">3. Sharps Awareness <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>Identify "sharps risks" early. Ensure sharps containers are not overfilled (never more than the "fill line") and are located within arm's reach of the operator to prevent "travelling" with unsheathed needles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Managing an Occupational Exposure -->
+            <div id="tab3" class="tab-panel">
+                <h2>Managing an Occupational Exposure</h2>
+                <h3>Process: Immediate Action for Sharps Injuries</h3>
+                <p>If a skin-penetrating injury occurs (e.g., a needlestick or instrument scratch), immediate action is required to minimize the risk of infection.</p>
+                
+                <div class="accordion-item">
+                    <button class="accordion-header">Step 1: Immediate First Aid <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="alert-box">
+                            <ul>
+                                <li>Wash the site thoroughly with soap and water.</li>
+                                <li>If blood is splashed into the eyes or mouth, flush with large amounts of water or saline for at least 15 minutes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Step 2: Report <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>Notify the Principal Dentist or Practice Manager immediately. All injuries must be recorded in the practice Incident Register.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Step 3: Risk Assessment <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>The "Source Patient" and the "Exposed Staff Member" should be referred to a GP or Infectious Disease specialist for urgent blood testing (ideally within 2 hours).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">Step 4: Post-Exposure Prophylaxis (PEP) <span class="accordion-icon">+</span></button>
+                    <div class="accordion-content">
+                        <div class="info-box">
+                            <p>If the risk of BBV transmission is high, medical treatment (PEP) may be started immediately.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons and panels
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanels.forEach(panel => panel.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    button.classList.add('active');
+
+                    // Show the target panel
+                    const targetId = button.getAttribute('data-target');
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            });
+
+            // Accordion Functionality
+            const accordions = document.querySelectorAll('.accordion-header');
+            accordions.forEach(acc => {
+                acc.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
